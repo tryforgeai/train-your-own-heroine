@@ -1,0 +1,31 @@
+# Character LoRA training hyperparameters — proven recipe (SDXL family)
+# Single-variable discipline: when iterating, change ONLY the dataset; freeze this file.
+[parameters]
+pretrained_model_name_or_path = "models/YOUR_BASE_MODEL.safetensors"   # e.g. Animagine XL 4.0
+output_dir = "runs/YOUR_CHARACTER"
+output_name = "your_character"
+log_prefix = "your_character"
+log_with = "tensorboard"
+logging_dir = "logs/tb"
+max_train_steps = 2000          # ~3h on M-series; checkpoint every 200 for ablation
+save_every_n_steps = 200
+save_model_as = "safetensors"
+save_precision = "fp16"
+save_state = true
+save_state_on_train_end = false
+sample_every_n_steps = 200      # visual evolution curve
+sample_prompts = "sample_prompts.txt"
+learning_rate = 5e-5
+lr_scheduler = "cosine"
+min_snr_gamma = 5               # critical for style stability — do not remove
+optimizer_type = "AdamW"
+mixed_precision = "bf16"
+sdpa = true
+max_data_loader_n_workers = 0
+gradient_checkpointing = true
+cache_latents = true
+cache_latents_to_disk = true    # VAE pre-encoding: saves memory and time
+seed = 42
+network_module = "networks.lora"
+network_dim = 16                # rank r — adapter capacity
+network_alpha = 8               # alpha/r = 0.5 scaling

@@ -1,0 +1,13 @@
+# no training data, models, or generated media — users bring their own
+dataset/
+runs/
+models/
+logs/
+*.safetensors
+*.ckpt
+*.png
+!docs/**/*.png
+!.github/**/*.png
+.venv/
+__pycache__/
+.DS_Store

@@ -1,0 +1,29 @@
+# Tiered dataset — identity density × repeat weighting.
+# Face crops are the identity signal; full bodies are the diversity signal.
+# Repeats compensate for the low pixel share of faces in full-body frames.
+[[datasets]]
+resolution = 1024
+enable_bucket = true
+min_bucket_reso = 512
+max_bucket_reso = 1024
+bucket_reso_steps = 64
+bucket_no_upscale = true
+batch_size = 1
+caption_extension = ".txt"
+shuffle_caption = false
+
+  [[datasets.subsets]]
+  image_dir = "dataset/faces_gold"     # 5-10 golden face crops   ×5
+  num_repeats = 5
+
+  [[datasets.subsets]]
+  image_dir = "dataset/faces_ext"      # cross-artist same-face   ×3
+  num_repeats = 3
+
+  [[datasets.subsets]]
+  image_dir = "dataset/faces"          # remaining face crops     ×2
+  num_repeats = 2
+
+  [[datasets.subsets]]
+  image_dir = "dataset/full"           # full-body scenes         ×1
+  num_repeats = 1
