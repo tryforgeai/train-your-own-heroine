@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 def main() -> None:
     src, out = sys.argv[1], sys.argv[2]
-    files = sorted(glob.glob(os.path.join(src, "*.png")))
+    files = sorted(p for ext in ("*.png", "*.jpg", "*.jpeg", "*.webp") for p in glob.glob(os.path.join(src, ext)))
     if not files:
         sys.exit(f"no pngs in {src}")
     cols = 4

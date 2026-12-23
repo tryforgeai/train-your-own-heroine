@@ -13,17 +13,17 @@ caption_extension = ".txt"
 shuffle_caption = false
 
   [[datasets.subsets]]
-  image_dir = "dataset/faces_gold"     # 5-10 golden face crops   ×5
+  image_dir = "dataset_template/faces_gold"     # 5-10 golden face crops   ×5
   num_repeats = 5
 
   [[datasets.subsets]]
-  image_dir = "dataset/faces_ext"      # cross-artist same-face   ×3
+  image_dir = "dataset_template/faces_ext"      # cross-artist same-face   ×3
   num_repeats = 3
 
   [[datasets.subsets]]
-  image_dir = "dataset/faces"          # remaining face crops     ×2
+  image_dir = "dataset_template/faces"          # remaining face crops     ×2
   num_repeats = 2
 
   [[datasets.subsets]]
-  image_dir = "dataset/full"           # full-body scenes         ×1
+  image_dir = "dataset_template/full"           # full-body scenes         ×1
   num_repeats = 1

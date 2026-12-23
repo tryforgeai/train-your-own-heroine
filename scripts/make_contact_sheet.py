@@ -12,6 +12,7 @@ import argparse
 import glob
 import os
 import sys
+import textwrap
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -30,9 +31,13 @@ def main() -> None:
         except OSError:
             font = ImageFont.load_default()
 
-    files = sorted(glob.glob(os.path.join(args.image_dir, "*.png")))
+    files = sorted(
+        p
+        for ext in ("*.png", "*.jpg", "*.jpeg", "*.webp")
+        for p in glob.glob(os.path.join(args.image_dir, ext))
+    )
     if not files:
-        sys.exit(f"no pngs in {args.image_dir}")
+        sys.exit(f"no images in {args.image_dir}")
 
     cw, ch = 420, 560
     for s in range(0, len(files), args.per_sheet):
@@ -43,7 +48,7 @@ def main() -> None:
         d = ImageDraw.Draw(sheet)
         for i, f in enumerate(batch):
             im = Image.open(f)
-            im.thumbnail((400, 470))
+            im.thumbnail((400, 440))
             x, y = (i % cols) * cw, (i // cols) * ch
             sheet.paste(im, (x + 10, y + 10))
             name = os.path.basename(f)
@@ -51,8 +56,11 @@ def main() -> None:
             text = name
             if os.path.exists(cap):
                 with open(cap, encoding="utf-8") as fh:
-                    text += "\n" + fh.read()[:90]
-            d.multiline_text((x + 10, y + 486), text, fill="black", font=font)
+                    caption = fh.read().strip()
+                # wrap the caption to the cell width so the full text is reviewable
+                wrapped = textwrap.fill(caption, width=52)
+                text += "\n" + wrapped
+            d.multiline_text((x + 10, y + 456), text, fill="black", font=font)
         out = args.output
         if len(files) > args.per_sheet:
             base, ext = os.path.splitext(args.output)

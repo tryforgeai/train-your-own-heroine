@@ -4,7 +4,7 @@
 
 Turn a general-purpose SDXL anime model into a character engine that draws *the same original character every time* — same face, same bangs, same eyes, same cel-shading — for brand illustration, comics, or animation pipelines.
 
-> Full methodology write-up: see [`docs/`](docs/) (English / 中文技术报告).
+> Full methodology write-up: see [`docs/`](docs/). A long-form technical report (EN/中文) is planned as a separate post; the repo docs cover the operational knowledge.
 
 ## Why
 
@@ -41,11 +41,16 @@ dataset_template/           # empty tier structure + caption rules
 ```bash
 # 1. Environment (Apple Silicon example)
 uv venv .venv && source .venv/bin/activate
-pip install diffusers peft transformers accelerate pillow
+uv pip install pillow
 
-# 2. Get a base model (SDXL-family anime checkpoint) into models/
-# 3. Put your reviewed images into dataset_template/ tiers (see its README)
-# 4. Edit configs/*.toml — set your character name, paths, trigger word
+# 2. Get the training scripts (sd-scripts) — kohya_ss is the GUI wrapper;
+#    the CLI trainer we use is the underlying sd-scripts repo
+git clone https://github.com/kohya-ss/sd-scripts.git
+uv pip install -r sd-scripts/requirements.txt
+
+# 3. Get a base model (SDXL-family anime checkpoint) into models/
+# 4. Put your reviewed images into dataset_template/ tiers (see its README)
+# 5. Edit configs/*.toml — set your character name, paths, trigger word
 
 # 5. Train (Mac: caffeinate prevents sleep mid-run)
 caffeinate -dims .venv/bin/python sd-scripts/sdxl_train_network.py \

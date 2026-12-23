@@ -8,6 +8,11 @@ logs/
 *.png
 !docs/**/*.png
 !.github/**/*.png
+*.jpg
+*.jpeg
+*.webp
 .venv/
 __pycache__/
 .DS_Store
+.coverage
+.pytest_cache/
