@@ -57,8 +57,10 @@ def main() -> None:
             if os.path.exists(cap):
                 with open(cap, encoding="utf-8") as fh:
                     caption = fh.read().strip()
-                # wrap the caption to the cell width so the full text is reviewable
-                wrapped = textwrap.fill(caption, width=52)
+                # cap length so long captions stay inside the cell; wrap to fit width
+                if len(caption) > 260:
+                    caption = caption[:260] + "…"
+                wrapped = textwrap.fill(caption, width=46)
                 text += "\n" + wrapped
             d.multiline_text((x + 10, y + 456), text, fill="black", font=font)
         out = args.output

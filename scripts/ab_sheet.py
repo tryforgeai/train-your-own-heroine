@@ -10,7 +10,7 @@ def main() -> None:
     src, out = sys.argv[1], sys.argv[2]
     files = sorted(p for ext in ("*.png", "*.jpg", "*.jpeg", "*.webp") for p in glob.glob(os.path.join(src, ext)))
     if not files:
-        sys.exit(f"no pngs in {src}")
+        sys.exit(f"no images in {src}")
     cols = 4
     cw, ch = 300, 460
     rows = (len(files) + cols - 1) // cols

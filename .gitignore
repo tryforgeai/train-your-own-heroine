@@ -11,6 +11,8 @@ logs/
 *.jpg
 *.jpeg
 *.webp
+*.npz
+dataset_template/**/*.txt
 .venv/
 __pycache__/
 .DS_Store

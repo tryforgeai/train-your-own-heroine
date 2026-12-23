@@ -46,18 +46,20 @@ uv pip install pillow
 # 2. Get the training scripts (sd-scripts) — kohya_ss is the GUI wrapper;
 #    the CLI trainer we use is the underlying sd-scripts repo
 git clone https://github.com/kohya-ss/sd-scripts.git
-uv pip install -r sd-scripts/requirements.txt
+# note: requirements.txt ends with "-e ." which resolves against the CWD,
+# so install from inside the sd-scripts directory
+cd sd-scripts && uv pip install -r requirements.txt && cd ..
 
 # 3. Get a base model (SDXL-family anime checkpoint) into models/
 # 4. Put your reviewed images into dataset_template/ tiers (see its README)
 # 5. Edit configs/*.toml — set your character name, paths, trigger word
 
-# 5. Train (Mac: caffeinate prevents sleep mid-run)
+# 6. Train (Mac: caffeinate prevents sleep mid-run)
 caffeinate -dims .venv/bin/python sd-scripts/sdxl_train_network.py \
   --config_file configs/char_template.toml \
   --dataset_config configs/dataset_template.toml
 
-# 6. A/B evaluation with fixed seed across checkpoints
+# 7. A/B evaluation with fixed seed across checkpoints
 bash scripts/overnight_ab.sh   # generates comparison grid, builds contact sheet
 ```
 

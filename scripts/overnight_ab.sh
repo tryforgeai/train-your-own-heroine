@@ -23,6 +23,7 @@ sleep 30   # let the last checkpoint flush to disk
 for CKPT in "$RUN_DIR"/*-step*.safetensors; do
   [ -f "$CKPT" ] || continue
   STEP_TAG=$(basename "$CKPT" | sed 's/.*-step0*//;s/.safetensors//')
+  STEP_TAG=$(printf '%04d' "$((10#$STEP_TAG))")
   for P in $PROMPTS; do
     NAME=$(basename "$P" .txt)
     echo "=== $(date '+%T') $(basename "$CKPT") $NAME ===" >> "$OUT/ab.log"
