@@ -34,7 +34,7 @@ def test_images_placed_in_name_order(tmp_path, monkeypatch, make_png):
 
 
 def test_empty_dir_exits(tmp_path, monkeypatch):
-    with pytest.raises(SystemExit, match="no pngs"):
+    with pytest.raises(SystemExit, match="no images"):
         run(monkeypatch, tmp_path, tmp_path / "sheet.jpg")
 
 

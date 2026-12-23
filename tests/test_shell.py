@@ -66,8 +66,8 @@ def test_ab_renames_images_by_step_and_prompt(sandbox):
 
     assert run("overnight_ab.sh").returncode == 0
     assert sorted(p.name for p in (run_dir / "ab").glob("*.png")) == [
-        "ab_200_prompt_flagship.png", "ab_200_prompt_stress.png",
-        "ab_400_prompt_flagship.png", "ab_400_prompt_stress.png",
+        "ab_0200_prompt_flagship.png", "ab_0200_prompt_stress.png",
+        "ab_0400_prompt_flagship.png", "ab_0400_prompt_stress.png",
     ]
 
 
