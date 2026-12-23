@@ -83,6 +83,29 @@ def test_caption_fits_its_cell(tmp_path, monkeypatch, make_png, drawn):
     assert max(len(line) for line in drawn[0].splitlines()) <= 50
 
 
+def test_long_caption_never_truncated_and_fits_cell(tmp_path, monkeypatch, make_png, drawn):
+    """The audit sheet exists to review captions in full: no truncation, and the
+    cell must grow so the last text line stays inside its 560px+ cell."""
+    caption = ("1girl, solo, dark blue hair, blunt bangs, green eyes, school uniform, "
+               "sailor collar, classroom, chalkboard, desks, window light, "
+               "holding book, looking away, upper body, " + ", ".join(f"tag{i}" for i in range(40)))
+    assert len(caption) > 300  # exercise the case that used to overflow
+    make_png(tmp_path / "in" / "a.png")
+    (tmp_path / "in" / "a.txt").write_text(caption, encoding="utf-8")
+    run(monkeypatch, tmp_path / "in", tmp_path / "audit.jpg")
+    sheet = Image.open(tmp_path / "audit.jpg")
+
+    # full caption present, nothing cut (wrapping eats break spaces, so
+    # compare with all spaces removed)
+    joined = "".join(drawn[0].splitlines()).replace(" ", "")
+    assert caption.replace(" ", "") in joined
+
+    # text bottom stays inside the cell: TEXT_TOP + lines * LINE_HEIGHT + pad <= height
+    import make_contact_sheet as m
+    n_lines = len(drawn[0].splitlines())
+    assert m.TEXT_TOP + n_lines * m.LINE_HEIGHT + 14 <= sheet.height
+
+
 @pytest.mark.parametrize("ext", ["jpg", "jpeg", "webp"])
 def test_other_image_formats(tmp_path, monkeypatch, make_png, drawn, ext):
     make_png(tmp_path / "in" / f"a.{ext}")
