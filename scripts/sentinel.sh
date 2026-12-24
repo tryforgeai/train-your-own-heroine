@@ -7,7 +7,7 @@
 # Configure NOTIFY_CMD to anything that can message you (telegram CLI, osascript, ...).
 
 ### CONFIG ###
-LOG="runs/YOUR_CHARACTER/train.log"          # training stdout+stderr
+LOG="runs/my_character/train.log"          # training stdout+stderr
 INTERVAL=900                                  # seconds between heartbeats
 WIRED_LIMIT_GB=15                             # > this = restart the machine
 NOTIFY_CMD="cat"                              # e.g. pipe to a telegram/mail notifier

@@ -12,9 +12,23 @@ logs/
 *.jpeg
 *.webp
 *.npz
-dataset_template/**/*.txt
+# everything inside the tiers is private: images, captions, caches
+dataset_template/*/*
+!dataset_template/*/.gitkeep
+sd-scripts/
 .venv/
 __pycache__/
 .DS_Store
 .coverage
 .pytest_cache/
+
+# secrets and editor state: never commit
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+*token*
+credentials*
+secrets*
+.obsidian/
