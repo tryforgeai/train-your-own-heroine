@@ -1,1 +1,1 @@
-masterpiece, best quality, 1girl, solo, your character here, apron, white blouse, wiping mug, cafe, rain, warm lighting
+my_trigger, 1girl, solo, STYLE_TAGS, apron, white blouse, wiping mug, cafe, rain, warm lighting --w 832 --h 1216 --n lowres, bad anatomy, bad hands, text, watermark, signature

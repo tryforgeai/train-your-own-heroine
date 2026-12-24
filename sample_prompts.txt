@@ -1,1 +1,1 @@
-masterpiece, best quality, 1girl, solo, your character here, standing, upper body, looking at viewer
+my_trigger, 1girl, solo, STYLE_TAGS, standing, upper body, looking at viewer --w 1024 --h 1024 --n lowres, bad anatomy, bad hands, text, watermark, signature

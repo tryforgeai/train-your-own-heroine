@@ -1,10 +1,10 @@
 # Character LoRA training hyperparameters — proven recipe (SDXL family)
 # Single-variable discipline: when iterating, change ONLY the dataset; freeze this file.
 [parameters]
-pretrained_model_name_or_path = "models/YOUR_BASE_MODEL.safetensors"   # e.g. Animagine XL 4.0
-output_dir = "runs/YOUR_CHARACTER"
-output_name = "your_character"
-log_prefix = "your_character"
+pretrained_model_name_or_path = "models/animagine-xl-4.0.safetensors"   # any SDXL-family checkpoint
+output_dir = "runs/my_character"
+output_name = "my_character"
+log_prefix = "my_character"
 log_with = "tensorboard"
 logging_dir = "logs/tb"
 max_train_steps = 2000          # ~3h on M-series; checkpoint every 200 for ablation

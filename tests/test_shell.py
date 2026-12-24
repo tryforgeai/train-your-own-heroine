@@ -38,7 +38,7 @@ def setup_ab(stub, running_polls=0):
 def test_ab_generates_each_checkpoint_and_prompt(sandbox):
     path, stub, run = sandbox
     setup_ab(stub)
-    run_dir = path / "runs/YOUR_CHARACTER"
+    run_dir = path / "runs/my_character"
     run_dir.mkdir(parents=True)
     for name in ("c-step00000200", "c-step00000400", "c"):
         (run_dir / f"{name}.safetensors").touch()
@@ -59,7 +59,7 @@ def test_ab_renames_images_by_step_and_prompt(sandbox):
     setup_ab(stub)
     # fake generator: writes one timestamp-named png into --outdir
     stub("python", 'case "$1" in *gen_img*) sleep_dir="${@: -1}"; /bin/sleep 0.05; touch "$sleep_dir/im_$RANDOM$RANDOM.png";; esac')
-    run_dir = path / "runs/YOUR_CHARACTER"
+    run_dir = path / "runs/my_character"
     run_dir.mkdir(parents=True)
     for step in ("00000200", "00000400"):
         (run_dir / f"c-step{step}.safetensors").touch()
@@ -98,7 +98,7 @@ def setup_sentinel(path, stub, pgrep="echo 1", pages=1000):
     stub("sleep", '[ -f slept ] && kill $PPID; touch slept')
     stub("pgrep", pgrep)
     stub("vm_stat", VM_STAT.format(pages=pages))
-    log = path / "runs/YOUR_CHARACTER/train.log"
+    log = path / "runs/my_character/train.log"
     log.parent.mkdir(parents=True)
     log.write_text("steps:  10%|a\rsteps:  20%|b\n")
 
