@@ -1,6 +1,6 @@
 # Data Governance for Character LoRA — the poison taxonomy
 
-LoRA adapters learn with ~0.3% of the base model's parameters. That makes them
+LoRA adapters learn with ~1.6% of the base model's parameters (57M of 3.47B, measured from the safetensors headers). That makes them
 **mirrors**: they learn exactly what you feed them — including what you didn't
 mean to feed them. Data governance is 70%+ of the total effort. These rules come
 from four real training iterations; each entry was paid for with a failed run.

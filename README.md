@@ -12,7 +12,7 @@ Prompt engineering cannot pin a character: "dark blue hair, green eyes" describe
 
 | | Full fine-tune | **LoRA (this repo)** |
 |---|---|---|
-| Params touched | 100% (~6.5B) | **0.3% (~20M, rank 16)** |
+| Params touched | 100% (3.47B) | **1.6% (57M, rank 16)** |
 | VRAM | 60GB+ | **~20GB** |
 | Artifact | 6.9GB model | **109MB adapter** |
 | Cost | $$$ cloud | **$0 — your laptop** |
