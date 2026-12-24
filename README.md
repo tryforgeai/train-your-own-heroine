@@ -13,8 +13,8 @@ Prompt engineering cannot pin a character: "dark blue hair, green eyes" describe
 | | Full fine-tune | **LoRA (this repo)** |
 |---|---|---|
 | Params touched | 100% (3.47B) | **1.6% (57M, rank 16)** |
-| VRAM | 60GB+ | **~20GB** |
-| Artifact | 6.9GB model | **109MB adapter** |
+| Memory | needs gradients and optimizer state for every parameter (several times the model size) | **fits a 32GB Mac** (12–19GB wired memory observed during training) |
+| Artifact | 6.9GB model | **~114MB adapter** |
 | Cost | $$$ cloud | **$0 — your laptop** |
 
 ## What's in the box
