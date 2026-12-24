@@ -10,5 +10,6 @@ Goal: get a user from a fresh clone to a trained character LoRA.
 Rules:
 - Test prompts must reuse the tags from the training captions. Quality tags such as "masterpiece" that are not in the captions change the look.
 - The user supplies the images. Do not download or scrape training data.
+- Keep tokens (for example HF_TOKEN) in environment variables, never in files inside this repo.
 - Never commit images, captions, models or run outputs, and never use `git add -f`.
 - After changing code: `uv pip install -r requirements-dev.txt && python -m pytest`.
